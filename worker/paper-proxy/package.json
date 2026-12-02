@@ -1,0 +1,16 @@
+{
+  "name": "paper-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "test": "node --test src/paper.test.mjs src/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

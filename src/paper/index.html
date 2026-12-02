@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading · Alex Chadwick</title>
+<meta name="description" content="Equity curve, trades and results from a paper trading account.">
+<link rel="canonical" href="https://chadwicklabs.com/paper/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05060b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chadwicklabs.com/paper/">
+<meta property="og:site_name" content="chadwicklabs.com">
+<meta property="og:title" content="Trading · Alex Chadwick">
+<meta property="og:description" content="Equity curve, trades and results from a paper trading account.">
+<meta property="og:image" content="https://chadwicklabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alex Chadwick in tall block capitals on a black and electric blue card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trading · Alex Chadwick">
+<meta name="twitter:description" content="Equity curve, trades and results from a paper trading account.">
+<meta name="twitter:image" content="https://chadwicklabs.com/og.png">
+<meta name="twitter:image:alt" content="Alex Chadwick in tall block capitals on a black and electric blue card.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/big-shoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/paper/paper.css">
+<script src="/theme.js"></script>
+<script src="/paper/paper.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#pt-title">Skip to trading</a>
+
+<header class="bar">
+  <div class="wrap bar__row">
+    <a class="mark px" href="/" aria-label="chadwicklabs.com home">chadwick<span>/</span>labs</a>
+    <nav class="bar__nav mono" aria-label="Sections">
+      <a href="/#works">Works</a>
+      <a href="/#history">History</a>
+      <a href="/paper/" aria-current="page">Trading</a>
+    </nav>
+    <button class="theme-toggle mono" type="button" hidden aria-label="Dark theme">
+      <span class="theme-toggle__box" aria-hidden="true"></span><span class="theme-toggle__label">Dark theme</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="pt-hero wrap" aria-labelledby="pt-title">
+    <h1 id="pt-title" class="pt-title reveal" style="--i:1" tabindex="-1">Trading</h1>
+    <p id="status" class="pt-status mono reveal" style="--i:2" role="status" aria-live="polite">Loading the latest numbers.</p>
+  </section>
+
+  <section id="stats" class="pt-stats wrap" aria-labelledby="stats-title" aria-busy="true">
+    <h2 id="stats-title" class="sr">Summary</h2>
+    <dl class="readout mono">
+      <div><dt>Equity</dt><dd id="s-equity"></dd><dd class="readout__sub" id="s-equity-sub">Started at $100,000</dd></div>
+      <div><dt>Return</dt><dd id="s-return"></dd><dd class="readout__sub" id="s-return-sub">Since Oct 13, 2026</dd></div>
+      <div><dt>Drawdown</dt><dd id="s-dd"></dd><dd class="readout__sub" id="s-dd-sub">Peak to trough, including the as-of value</dd></div>
+      <div><dt>Win rate</dt><dd id="s-win"></dd><dd class="readout__sub" id="s-win-sub">Closed trades, FIFO</dd></div>
+    </dl>
+  </section>
+
+  <section class="pt-chart wrap" aria-labelledby="chart-title">
+    <div class="section-head">
+      <h2 id="chart-title" class="section-title">Equity</h2>
+      <p id="chart-note" class="section-note mono">Daily closes, then the as-of time</p>
+    </div>
+    <figure class="chart">
+      <div id="chart" class="chart__box" role="group" aria-label="Equity curve chart">
+        <p class="chart__empty mono">The chart needs JavaScript and data.</p>
+      </div>
+      <p id="chart-read" class="chart__read mono" aria-live="off">Hover or use the arrow keys on the chart to read a day.</p>
+      <figcaption id="chart-cap" class="mono"><span id="chart-cap-text">Dashed line is the starting balance.</span> <a href="/data/paper.json">Committed snapshot (JSON)</a>.</figcaption>
+      <details id="chart-alt" class="chart-alt">
+        <summary class="mono">Equity by day, as rendered</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="chart-alt-title">
+          <table class="trades mono">
+            <caption id="chart-alt-title" class="sr">Equity points shown in the chart</caption>
+            <thead><tr><th scope="col">Time (ET)</th><th scope="col" class="num">Equity</th></tr></thead>
+            <tbody id="chart-alt-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  </section>
+
+  <section class="pt-trades wrap" aria-labelledby="trades-title">
+    <div class="section-head">
+      <h2 id="trades-title" class="section-title">Trades</h2>
+      <p id="trades-note" class="section-note mono">Newest first</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="trades-title">
+      <table class="trades mono" aria-labelledby="trades-title">
+        <thead><tr><th scope="col">Time (ET)</th><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Price</th></tr></thead>
+        <tbody id="trades-body"></tbody>
+      </table>
+    </div>
+    <p class="pt-more"><button id="trades-more" class="btn mono" type="button" hidden>Show all trades</button></p>
+  </section>
+
+  <section class="pt-how wrap" aria-labelledby="how-title">
+    <h2 id="how-title" class="pt-how__title px">How it is counted</h2>
+    <ul class="pt-how__list" role="list">
+      <li>Equity comes from the account's daily history, plus its value at the as-of time.</li>
+      <li>Max drawdown is the largest peak-to-trough fall on that series, including the as-of point.</li>
+      <li>A trade is one order. Partial fills of an order are merged at their average price.</li>
+      <li>Win rate counts orders that closed shares, matched first in, first out. Open positions are not counted.</li>
+      <li>Break-even closes are counted separately and are not wins or losses. The rate is wins divided by wins plus losses.</li>
+      <li>The rate uses fill activities only. Splits, option exercise and assignment are not modeled. A sale with no matching buy, which those can cause, omits the rate.</li>
+      <li>The win rate is also omitted if the fill history is incomplete, a side is unknown, or an option position is still open after expiry.</li>
+      <li>Option trades list the contract. Qty is contracts and price is per share.</li>
+    </ul>
+  </section>
+  <noscript><p class="wrap pt-noscript mono">The numbers load with JavaScript. The raw data is at <a href="/data/paper.json">/data/paper.json</a>.</p></noscript>
+</main>
+
+<footer class="colophon">
+  <div class="wrap colophon__grid mono">
+    <p>© 2026 Alex Chadwick · <a href="https://github.com/AlexmChadwick">GitHub<span class="arrow" aria-hidden="true">↗</span></a></p>
+    <p>Paper account. Not financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

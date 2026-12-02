@@ -1,0 +1,42 @@
+name = "paper-proxy"
+main = "src/index.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Intended production deploy. Not applied. Needs Alex's yes for DNS, the
+# custom domain, and a zone rate limiting rule in front of the Worker.
+# Until then, leave workers_dev = true above and do not uncomment the
+# block below.
+#
+# workers_dev = false
+#
+# [[routes]]
+# pattern = "paper.chadwicklabs.com"
+# custom_domain = true
+
+# Secrets, set later with `wrangler secret put` (never in this file or the repo):
+#   ALPACA_API_KEY
+#   ALPACA_SECRET_KEY
+# Local development reads them from a gitignored .dev.vars file.
+
+# Replace the id with the real namespace after `wrangler kv namespace create PAPER_KV`.
+# The all-zero id is a placeholder and must not be deployed as-is.
+[[kv_namespaces]]
+binding = "PAPER_KV"
+id = "19b5d137307446c7812c6ee191ed2341"
+preview_id = "00000000000000000000000000000000"
+
+# Per-colo, per-IP limit. namespace_id is an account-unique integer we choose.
+# 1001 is fine to keep; change it only if another Worker in the account uses it.
+[[ratelimits]]
+name = "PAPER_RATE"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+# Every 10 minutes. The scheduled handler writes during US market hours, and
+# at most once an hour outside them. One cron stays within the Workers free tier.
+[triggers]
+crons = ["*/10 * * * *"]
