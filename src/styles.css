@@ -238,6 +238,54 @@ ol, ul { list-style: none; }
 .tag--live { color: var(--live); }
 .tag--dev { color: var(--dev); }
 
+/* repo picker (Term Organize): a native disclosure styled as one of the link buttons */
+.repos__toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font: 600 0.8rem var(--mono); letter-spacing: 0.04em;
+  padding: 0.5rem 0.75rem; border: 1px solid var(--line-strong);
+  color: var(--fg); cursor: pointer; user-select: none; -webkit-user-select: none;
+  list-style: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.repos__toggle::-webkit-details-marker { display: none; }
+.repos__toggle::marker { content: ""; }
+.repos__toggle:hover { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+.repos__pick[open] > .repos__toggle { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.repos__chev {
+  width: 0.45rem; height: 0.45rem; margin-top: -0.2rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease), margin-top 0.2s var(--ease);
+}
+.repos__pick[open] > .repos__toggle .repos__chev { transform: rotate(225deg); margin-top: 0.2rem; }
+.repos__panel {
+  width: min(19rem, calc(100vw - 2 * var(--gutter) - 0.35rem)); margin: 0.4rem 0.35rem 0.35rem 0;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid var(--fg);
+  box-shadow: 0.35rem 0.35rem 0 var(--blue);
+  animation: repos-in 0.18s var(--ease) both;
+}
+@keyframes repos-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.repos__head {
+  font-size: 0.68rem; letter-spacing: 0.08em; color: var(--fg-2);
+  padding: 0.55rem 0.8rem 0.45rem; border-bottom: 1px solid var(--line);
+}
+.repos__list a {
+  display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto 1rem; align-items: baseline; gap: 0.6rem;
+  padding: 0.6rem 0.8rem; border: 0; border-bottom: 1px solid var(--line);
+  font-weight: 600; color: var(--fg); text-decoration: none;
+}
+.repos__list li:last-child a { border-bottom: 0; }
+.repos__list a:hover, .repos__list a:focus-visible { background: var(--blue); color: var(--blue-ink); }
+.repos__list a:focus-visible { outline-offset: -3px; }
+.repos__no { font-size: 0.7rem; font-weight: 400; color: var(--link); }
+.repos__plat { font-size: 0.85rem; }
+.repos__lang { font-size: 0.7rem; font-weight: 400; color: var(--fg-2); text-align: right; }
+.repos__list a:hover .repos__no, .repos__list a:focus-visible .repos__no,
+.repos__list a:hover .repos__lang, .repos__list a:focus-visible .repos__lang,
+.repos__list a:hover .arrow, .repos__list a:focus-visible .arrow { color: inherit; }
+.repos__list .arrow { text-align: right; }
+
 /* screenshot slot. Every card has one: a figure with a picture, or the
    empty treatment when no safe capture exists yet. */
 .shot {

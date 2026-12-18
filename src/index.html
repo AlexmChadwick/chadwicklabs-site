@@ -28,6 +28,7 @@
 <link rel="preload" href="fonts/big-shoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
+<script src="repos.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#works">Skip to the works</a>
@@ -183,17 +184,32 @@
           <div class="entry__body">
             <header class="entry__head">
               <p class="entry__no mono" aria-hidden="true">[04]</p>
-              <p class="tag tag--live mono"><span class="sr">Status: </span>Mac app released, v1.1.3</p>
+              <p class="tag tag--live mono"><span class="sr">Status: </span>All platforms complete</p>
               <h3 id="w04" class="entry__name">Term Organize</h3>
             </header>
             <p class="entry__pitch">A free, open-source course planner for Northeastern students, with degree plans and schedule building on Mac, iPhone, web, Android, Linux and Windows.</p>
             <ul class="entry__meta mono" role="list">
-              <li>Mac app released (v1.1.3); other platforms in development.</li>
+              <li>Complete on Mac, iPhone and iPad, web, Android, Linux and Windows.</li>
+              <li>Separate repos, from a test of using AI to build native feature parity across platforms.</li>
               <li>Unofficial. Not affiliated with Northeastern University.</li>
             </ul>
             <ul class="entry__links" role="list">
               <li><a href="https://github.com/AlexmChadwick/Northeastern-Term-Organize/releases/latest">Download<span class="sr"> Term Organize for Mac</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/AlexmChadwick/Northeastern-Term-Organize">Source (AGPL-3.0)<span class="arrow" aria-hidden="true">↗</span></a></li>
+              <li class="repos">
+                <details class="repos__pick" id="to-repos">
+                  <summary class="repos__toggle">Repos (AGPL-3.0)<span class="repos__chev" aria-hidden="true"></span></summary>
+                  <div class="repos__panel">
+                    <p class="repos__head px" aria-hidden="true">Pick a platform</p>
+                    <ul class="repos__list mono" role="list" aria-label="Term Organize source repos">
+                      <li><a href="https://github.com/AlexmChadwick/Northeastern-Term-Organize"><span class="repos__no" aria-hidden="true">01</span><span class="repos__plat">Mac and iOS</span><span class="repos__lang">Swift</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                      <li><a href="https://github.com/AlexmChadwick/term-organize-web"><span class="repos__no" aria-hidden="true">02</span><span class="repos__plat">Web</span><span class="repos__lang" aria-hidden="true"></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                      <li><a href="https://github.com/AlexmChadwick/term-organize-android"><span class="repos__no" aria-hidden="true">03</span><span class="repos__plat">Android</span><span class="repos__lang">Kotlin</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                      <li><a href="https://github.com/AlexmChadwick/term-organize-linux"><span class="repos__no" aria-hidden="true">04</span><span class="repos__plat">Linux</span><span class="repos__lang">Rust, GTK4</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                      <li><a href="https://github.com/AlexmChadwick/term-organize-windows"><span class="repos__no" aria-hidden="true">05</span><span class="repos__plat">Windows</span><span class="repos__lang">C#</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
             </ul>
           </div>
           <div class="shot shot--empty" aria-hidden="true"><span class="px">No capture yet</span></div>
